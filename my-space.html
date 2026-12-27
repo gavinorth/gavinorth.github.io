@@ -1,0 +1,76 @@
+﻿<!doctype html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#101218">
+  <meta name="description" content="Gavinn’s music player, coding activity, Roblox world and community.">
+  <title>My Space — Gavinn</title>
+  <link rel="icon" href="assets/images/g.svg">
+  <script src="assets/js/theme.js"></script>
+  <link rel="stylesheet" href="assets/css/style.css">
+  <script src="assets/js/script.js" defer></script>
+  <link rel="stylesheet" href="assets/css/space.css">
+  <script defer src="assets/js/space.js"></script>
+</head>
+<body>
+<header>
+  <a class="logo" href="index.html" aria-label="Gavinn, home"><img src="assets/images/g.svg" alt="" width="48" height="40"></a>
+  <button id="toggle" aria-controls="menu" aria-expanded="false" hidden>Menu</button>
+  <nav id="menu" aria-label="Main">
+      <a href="index.html">Home</a>
+      <a href="proyek.html">Projects</a>
+      <a href="my-space.html" aria-current="page">My Space</a>
+      <a href="tentang.html">About</a>
+      <a href="resume.html">Resume</a>
+      <a href="kontak.html">Contact <svg class="arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19 19 5M5 5h14v14"/></svg></a>
+  </nav>
+</header>
+<main id="space">
+  <div class="heading">
+    <h1>My Space</h1>
+    <div class="zone">Banjarmasin &nbsp; / &nbsp; <time id="local-time">WITA</time></div>
+  </div>
+  <div class="dashboard">
+    <section class="deck">
+      <div class="record" aria-hidden="true"></div>
+      <small>01 / Music room</small>
+      <h2>On the turntable</h2>
+      <p id="track" aria-live="polite">Play a song from your device.</p>
+      <input type="file" id="song" accept="audio/*" hidden>
+      <audio controls hidden></audio>
+      <div class="deck-links">
+        <button type="button" id="choose">+ Choose audio</button>
+        <a href="https://github.com/gavinorth/artofmusic/releases/tag/v1.5.1">Art of Music ↗</a>
+      </div>
+    </section>
+    <a class="world" href="https://www.roblox.com/id/games/91083812558571/GreenHolic">
+      <small>02 / Roblox</small><h2>GreenHolic ↗</h2>
+    </a>
+    <a class="code-log" href="https://github.com/gavinorth">
+      <small>03 / Public activity</small>
+      <img class="space-icon" src="assets/images/github.svg" alt="" width="66" height="54">
+      <h2>GitHub ↗</h2>
+      <p id="events">View @gavinorth on GitHub</p>
+    </a>
+    <section class="learning">
+      <small>04 / Learning</small>
+      <svg class="space-icon" width="66" height="54" viewBox="0 0 28 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="M8 6 2 12l6 6M20 6l6 6-6 6M17 2l-6 20"/>
+      </svg>
+      <h2>Informatics</h2>
+      <p>Exploring web design, mobile apps and game development at UNISKA.</p>
+    </section>
+    <a class="community" href="https://discord.gg/GjCe5UMf4">
+      <small>05 / Community</small>
+      <img class="space-icon" src="assets/images/discord.svg" alt="" width="66" height="54">
+      <h2>Join Discord ↗</h2>
+    </a>
+  </div>
+</main>
+<footer>
+  <span>© <span id="year">2026</span> Gavinn</span>
+  <div><a href="https://github.com/Gavinns" target="_blank" rel="noopener noreferrer"><img src="assets/images/github.svg" width="24" height="24" alt="">GitHub <svg class="arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19 19 5M5 5h14v14"/></svg></a><a href="https://instagram.com/tojistannn" target="_blank" rel="noopener noreferrer"><img src="assets/images/instagram.svg" width="24" height="24" alt="">Instagram <svg class="arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19 19 5M5 5h14v14"/></svg></a></div>
+</footer>
+</body>
+</html>
