@@ -982,11 +982,6 @@ html:has(#project-detail[open]) { overflow: hidden; }
   .detail-copy { padding: 22px; }
   .detail-layout button { position: sticky; justify-self: end; margin: 12px 12px -54px 0; z-index: 1; }
 }
-@media (hover:hover) and (pointer:fine) and (forced-colors:none) {
-  :is(a[href],button:enabled):hover {
-    cursor: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='28' height='28' viewBox='0 0 28 28'%3E%3Cpath fill='%23203bfa' stroke='white' stroke-width='2' stroke-linejoin='round' d='M2 2L25 12L15 15L12 25Z'/%3E%3C/svg%3E") 2 2,pointer;
-  }
-}
 @media(prefers-reduced-motion:no-preference) {
   main { view-transition-name: page-content; }
   ::view-transition-old(page-content) { animation: page-out .16s ease-in both; }
