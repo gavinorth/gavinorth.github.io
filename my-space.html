@@ -4,7 +4,21 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#101218">
-  <meta name="description" content="Gavinn’s music player, coding activity, Roblox world and community.">
+  <meta name="description" content="Visit Gavinn’s music room, see Spotify activity, explore GreenHolic and follow his coding projects on GitHub.">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Gavin Page">
+  <meta property="og:title" content="My Space — Gavinn">
+  <meta property="og:description" content="Visit Gavinn’s music room, see Spotify activity, explore GreenHolic and follow his coding projects on GitHub.">
+  <meta property="og:url" content="https://gavinorth.github.io/my-space.html">
+  <meta property="og:image" content="https://gavinorth.github.io/assets/images/share.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Gavinn — Web developer and game creator">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="My Space — Gavinn">
+  <meta name="twitter:description" content="Visit Gavinn’s music room, see Spotify activity, explore GreenHolic and follow his coding projects on GitHub.">
+  <meta name="twitter:image" content="https://gavinorth.github.io/assets/images/share.png">
+  <link rel="canonical" href="https://gavinorth.github.io/my-space.html">
   <title>My Space — Gavinn</title>
   <link rel="icon" href="assets/images/g.svg">
   <script src="assets/js/theme.js"></script>
@@ -35,6 +49,11 @@
     <section class="deck">
       <div class="record" aria-hidden="true"></div>
       <small>01 / Music room</small>
+      <div class="spotify" aria-live="polite">
+        <span>Spotify</span>
+        <a hidden target="_blank" rel="noopener noreferrer"></a>
+        <span id="spotify-state">Checking activity…</span>
+      </div>
       <h2>On the turntable</h2>
       <p id="track" aria-live="polite">Play a song from your device.</p>
       <input type="file" id="song" accept="audio/*" hidden>

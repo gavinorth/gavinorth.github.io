@@ -57,3 +57,46 @@ async function showActivity() {
 }
 // Keep the profile link when offline or rate limited.
 showActivity().catch(() => {});
+
+// Only show the public Spotify track, never other Discord activity.
+const spotify = document.querySelector(".spotify");
+const spotifyLink = spotify.querySelector("a");
+const spotifyState = document.querySelector("#spotify-state");
+let presenceTimer;
+let request;
+async function refreshSpotify() {
+  clearTimeout(presenceTimer);
+  request?.abort();
+  if (document.hidden) return;
+  const current = request = new AbortController();
+  const timeout = setTimeout(() => current.abort(), 9000);
+  let delay = 20000;
+  try {
+    const result = await fetch("https://api.lanyard.rest/v1/users/1283724410909626400", {
+      signal: current.signal, credentials: "omit", referrerPolicy: "no-referrer", cache: "no-store"
+    });
+    if (!result.ok) throw new Error();
+    const { data } = await result.json();
+    if (request !== current) return;
+    const item = data.listening_to_spotify && data.spotify;
+    if (item && /^[a-zA-Z0-9]{22}$/.test(item.track_id)) {
+      spotifyLink.href = "https://open.spotify.com/track/" + item.track_id;
+      spotifyLink.textContent = item.song + " — " + item.artist + " ↗";
+      spotifyLink.hidden = false;
+      spotifyState.hidden = true;
+      return;
+    }
+    spotifyState.textContent = "Nothing playing right now";
+  } catch {
+    if (request !== current) return;
+    delay = 60000;
+    spotifyState.textContent = "Activity unavailable";
+  } finally {
+    clearTimeout(timeout);
+    if (request === current && !document.hidden) presenceTimer = setTimeout(refreshSpotify, delay);
+  }
+  spotifyLink.hidden = true;
+  spotifyState.hidden = false;
+}
+document.addEventListener("visibilitychange", refreshSpotify);
+refreshSpotify();

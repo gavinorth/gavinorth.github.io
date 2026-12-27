@@ -157,3 +157,30 @@ if (form) {
   const output = form.querySelector("output");
   new MutationObserver(() => reveal(output)).observe(output, { childList: true });
 }
+
+const detail = document.querySelector("#project-detail");
+if (detail && detail.showModal) {
+  const close = detail.querySelector("button");
+  close.onclick = () => detail.close();
+  detail.addEventListener("click", event => {
+    if (event.target === detail) detail.close();
+  });
+  for (const card of document.querySelectorAll("[data-detail]")) {
+    card.addEventListener("click", event => {
+      if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
+      event.preventDefault();
+      const template = document.getElementById("detail-" + card.dataset.detail);
+      detail.querySelector("img").src = card.querySelector("img").src;
+      detail.querySelector("small").textContent = card.querySelector("p").textContent;
+      detail.querySelector("h2").textContent = card.querySelector("h2").textContent.trim();
+      detail.querySelector("#detail-body").replaceChildren(template.content.cloneNode(true));
+      const link = detail.querySelector("a");
+      link.href = card.href;
+      link.target = card.target;
+      link.rel = card.rel;
+      link.textContent = template.dataset.label + " ↗";
+      detail.showModal();
+      detail.scrollTop = 0;
+    });
+  }
+}

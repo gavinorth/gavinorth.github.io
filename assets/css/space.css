@@ -50,3 +50,27 @@
   .deck #track { max-width:100%; }
   .deck-links { gap:12px; font-size:13px; }
 }
+
+.spotify {
+  display: flex;
+  flex-direction: column;
+  align-items: start;
+  gap: 3px;
+  font-size: 14px;
+  max-width: 58%;
+  margin: 16px 0;
+  overflow-wrap: anywhere;
+}
+.spotify span:first-child { font-weight: bold; }
+.spotify span:first-child::before {
+  content: "";
+  display: inline-block;
+  width: 9px;
+  height: 9px;
+  margin-right: 7px;
+  border-radius: 50%;
+  background: #1ed760;
+}
+.spotify a { text-decoration: underline; text-underline-offset: 3px; }
+.deck:has(.spotify a:not([hidden])) .record { animation: spin-disc 6s linear infinite; }
+@media(max-width:620px) { .spotify { max-width: 52%; } }

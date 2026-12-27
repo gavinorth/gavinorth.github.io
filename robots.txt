@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://gavinorth.github.io/sitemap.xml
