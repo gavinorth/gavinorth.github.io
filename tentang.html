@@ -27,23 +27,29 @@
 <main id="tentang">
     <div class="about-work">
       <h1>About me<svg viewBox="0 0 40 40" aria-hidden="true"><path stroke="currentColor" stroke-width="7" d="M20 0v40M0 20h40M6 6l28 28M6 34 34 6"/></svg></h1>
-      <section class="work-reel" aria-label="Selected work">
-        <div class="work-frame">
-          <img src="assets/images/greenholic-beta.webp" alt="An orange bird overlooking the red bridge in GreenHolic">
-          <img hidden src="assets/images/art-of-music-cover.png" loading="lazy" alt="A vinyl turntable in a red recording studio">
-          <img hidden src="assets/images/mybirthdays.png" loading="lazy" alt="A strawberry cake in front of a birthday greeting">
-        </div>
-        <div class="work-caption">
-          <span aria-live="polite" aria-atomic="true"><b>01 / 03</b> GreenHolic</span>
-          <div hidden>
-            <button type="button" aria-label="Previous project">←</button>
-            <button type="button" aria-label="Next project">→</button>
-          </div>
-        </div>
-      </section>
+      <div class="atlas">
+        <svg aria-hidden="true" viewBox="0 0 460 330" fill="none" stroke="currentColor">
+          <circle cx="215" cy="164" r="138" stroke-width="1.6"/>
+          <g transform="rotate(-18 215 164)" opacity=".75">
+            <path d="M215 26V302M77 164H353"/>
+            <ellipse cx="215" cy="164" rx="36" ry="138"/>
+            <ellipse cx="215" cy="164" rx="69" ry="138"/>
+            <ellipse cx="215" cy="164" rx="98" ry="138"/>
+            <ellipse cx="215" cy="164" rx="120" ry="138"/>
+            <ellipse cx="215" cy="164" rx="133" ry="138"/>
+            <path d="M82 128H348M82 200H348M95.5 95H334.5M95.5 233H334.5M117.4 66.4H312.6M117.4 261.6H312.6M146 44.5H284M146 283.5H284M179 30.7H251M179 297.3H251"/>
+          </g>
+          <ellipse cx="215" cy="164" rx="205" ry="53" transform="rotate(16 215 164)" stroke-dasharray="5 5"/>
+          <path d="M273 153 356 70H438" stroke-width="1.6"/>
+          <circle cx="273" cy="153" r="14" fill="currentColor" opacity=".2"/>
+          <circle cx="273" cy="153" r="7" fill="currentColor" stroke="var(--paper)" stroke-width="2"/>
+          <text x="358" y="61" stroke="none" fill="currentColor" font-family="monospace" font-size="16">UTC +08</text>
+        </svg>
+        <div><span>Banjarmasin, ID</span><time>WITA</time></div>
+      </div>
     </div>
     <div>
-      <small class="eyebrow">Banjarmasin, Indonesia</small>
+      <small class="eyebrow">Developer &amp; game creator</small>
       <h2>I'm Gavinn. I build websites and design worlds in <span>Roblox.</span></h2>
       <p>In junior high, I wanted to know how games were made. That curiosity led me to HTML and CSS. Now I study Informatics Engineering at UNISKA and experiment with mobile apps and games.</p>
       <p>For GreenHolic, I designed a forest around a river and connected its banks with a red wooden bridge. I also design <a href="clothing.html">clothing for Roblox avatars</a>.</p>
@@ -56,24 +62,15 @@
     </div>
 </main>
 <script>
-  (() => {
-    const reel = document.querySelector(".work-reel");
-    const images = reel.querySelectorAll("img");
-    const caption = reel.querySelector(".work-caption span");
-    const names = ["GreenHolic", "Art of Music", "MyBirthdays"];
-    let index = 0;
-    function step(delta) {
-      images[index].hidden = true;
-      index = (index + delta + images.length) % images.length;
-      images[index].hidden = false;
-      caption.querySelector("b").textContent = "0" + (index + 1) + " / 0" + images.length;
-      caption.lastChild.textContent = " " + names[index];
-    }
-    const [back, next] = reel.querySelectorAll("button");
-    back.onclick = () => step(-1);
-    next.onclick = () => step(1);
-    back.parentElement.hidden = false;
-  })();
+  const localClock = document.querySelector(".atlas time");
+  const clockFormat = new Intl.DateTimeFormat("en-GB", {
+    timeZone: "Asia/Makassar", hour: "2-digit", minute: "2-digit", second: "2-digit"
+  });
+  function updateClock() {
+    localClock.textContent = clockFormat.format(new Date()) + " WITA";
+  }
+  updateClock();
+  setInterval(updateClock, 1000);
 </script>
 <footer>
   <span>© <span id="year">2026</span> Gavinn</span>
