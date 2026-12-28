@@ -1,4 +1,11 @@
 const motion = matchMedia("(prefers-reduced-motion: no-preference)");
+const lenis = window.Lenis && new window.Lenis({
+  autoRaf: true,
+  anchors: true,
+  stopInertiaOnNavigate: true,
+  prevent: node => node.matches?.("header.open nav, #project-detail"),
+});
+
 function reveal(element, index = 0) {
   if (!motion.matches || !element.animate) return;
   element.animate(
@@ -174,6 +181,7 @@ if (form) {
 
 const detail = document.querySelector("#project-detail");
 if (detail && detail.showModal) {
+  detail.addEventListener("close", () => lenis?.start());
   const close = detail.querySelector("button");
   close.onclick = () => detail.close();
   detail.addEventListener("click", event => {
@@ -194,6 +202,7 @@ if (detail && detail.showModal) {
       link.rel = card.rel;
       link.textContent = template.dataset.label + " ↗";
       detail.showModal();
+      lenis?.stop();
       detail.scrollTop = 0;
     });
   }

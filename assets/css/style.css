@@ -803,7 +803,7 @@ input, textarea {
 button:disabled { cursor: wait; opacity: .65; }
 @media (prefers-reduced-motion: no-preference) {
   @view-transition { navigation: auto; }
-  html { scroll-behavior: smooth; }
+  html:not(.lenis) { scroll-behavior: smooth; }
   ::view-transition-group(root) { animation-duration: 220ms; }
   a, button, label, .cover, .history li, .tags span, input, textarea {
     transition: color .2s, background-color .25s, box-shadow .3s,
