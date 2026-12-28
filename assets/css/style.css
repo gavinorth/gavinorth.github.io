@@ -1,3 +1,9 @@
+@font-face {
+  font-family: Inter;
+  src: url("../fonts/inter.woff2") format("woff2");
+  font-weight: 100 900;
+  font-display: swap;
+}
 ﻿* {
   box-sizing: border-box;
 }
@@ -37,9 +43,9 @@ body {
   display: flex;
   flex-direction: column;
   color: var(--ink);
-  background: var(--paper);
+  background: var(--paper) url("../images/grain.svg");
   font:
-    16px/1.5 Arial,
+    16px/1.55 Inter, Arial,
     sans-serif;
 }
 h1,
@@ -114,7 +120,7 @@ header::before {
   width: 100vw;
   transform: translateX(-50%);
   background: var(--paper);
-  border-bottom: 1px solid;
+  border-bottom: 1px solid var(--line);
 }
 @supports (
   (-webkit-backdrop-filter: blur(1px)) or (backdrop-filter: blur(1px))
@@ -166,7 +172,7 @@ nav a[aria-current]:before {
 }
 footer {
   padding: 24px 0;
-  border-top: 1px solid;
+  border-top: 1px solid var(--line);
   font: 13px var(--mono);
   gap: 14px;
 }
@@ -175,11 +181,11 @@ footer div {
   display: flex;
 }
 footer div a {
-  font: 600 14px Arial;
+  font: 600 14px Inter, Arial;
 }
 main {
   margin: auto 0;
-  padding: 52px 0;
+  padding: clamp(44px, 5vw, 80px) 0;
 }
 
 main:has(.filters) {
@@ -189,7 +195,7 @@ main:has(.filters) {
 h1 {
   font-size: clamp(58px, 6vw, 106px);
   line-height: 1;
-  letter-spacing: -0.08em;
+  letter-spacing: -0.062em;
 }
 h2 {
   font-size: 23px;
@@ -226,10 +232,10 @@ small,
   height: 14px;
 }
 .intro h1 {
-  font-size: min(12.65vw, 210px);
+  font-size: min(11.85vw, 210px);
   margin: 18px 0 30px -0.055em;
   line-height: 0.86;
-  letter-spacing: -0.083em;
+  letter-spacing: -0.075em;
 }
 .intro h1 svg {
   width: 0.31em;
@@ -1023,10 +1029,56 @@ html:has(#project-detail[open]) { overflow: hidden; }
 }
 @media(prefers-reduced-motion:no-preference) {
   main { view-transition-name: page-content; }
-  ::view-transition-old(page-content) { animation: page-out .16s ease-in both; }
-  ::view-transition-new(page-content), #project-detail[open] { animation: appear .32s var(--ease) both; }
-  @keyframes page-out { to { opacity: 0; transform: translateY(-10px); } }
+  ::view-transition-old(page-content) { animation: page-out .13s ease-in both; }
+  ::view-transition-new(page-content), #project-detail[open] { animation: appear .24s var(--ease) both; }
+  @keyframes page-out { to { opacity: 0; transform: translateY(-5px); } }
   @supports not (view-transition-name: page-content) {
     main { animation: appear .32s var(--ease); }
   }
+}
+
+::selection { background: var(--blue); color: var(--on-accent); }
+h1 { font-weight: 720; text-wrap: balance; }
+h2 { font-weight: 650; }
+.bio, .detail-copy p, #tentang p { line-height: 1.68; text-wrap: pretty; }
+@media (min-width: 761px) {
+  #menu { position: relative; }
+  #menu a::after, #menu a[aria-current]::before { display: none; }
+  #menu::after {
+    content: "";
+    position: absolute;
+    bottom: 3px;
+    left: 0;
+    height: 2px;
+    background: var(--blue);
+    width: var(--marker-width, 0px);
+    transform: translateX(var(--marker-x, 0px));
+    pointer-events: none;
+  }
+  .projects a { padding-inline: clamp(8px, 1vw, 18px); }
+  .projects a.selected { box-shadow: inset 2px 0 var(--blue); }
+  .projects a:not(.selected) p, .projects a:not(.selected)::before { color: var(--text-muted); }
+  .preview { position: sticky; top: 106px; }
+}
+.stack { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 10px; }
+.stack span {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  font-size: 12px;
+  font-weight: 550;
+  padding: 6px 9px;
+  border: 1px solid var(--line);
+  background: var(--blue-tint);
+}
+.stack svg { width: 18px; height: 18px; color: var(--blue); }
+@media (prefers-reduced-motion: no-preference) {
+  #menu::after { transition: transform .24s var(--ease), width .24s var(--ease); }
+  .projects h2 { transition: translate .2s var(--ease); }
+  .skill-icons svg { transition: transform .2s var(--ease); }
+  .skill-icons button:is(:hover,:focus-visible) svg { transform: translateY(-2px) scale(1.08); }
+  @keyframes settle { from { transform: scale(1.025); } }
+  .preview img { animation: settle .26s var(--ease); }
+  #project-detail[open]::backdrop { animation: dim .18s ease-out; }
+  @keyframes dim { from { opacity: 0; } }
 }
