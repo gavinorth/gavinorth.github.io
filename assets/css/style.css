@@ -1042,19 +1042,6 @@ h1 { font-weight: 720; text-wrap: balance; }
 h2 { font-weight: 650; }
 .bio, .detail-copy p, #tentang p { line-height: 1.68; text-wrap: pretty; }
 @media (min-width: 761px) {
-  #menu { position: relative; }
-  #menu a::after, #menu a[aria-current]::before { display: none; }
-  #menu::after {
-    content: "";
-    position: absolute;
-    bottom: 3px;
-    left: 0;
-    height: 2px;
-    background: var(--blue);
-    width: var(--marker-width, 0px);
-    transform: translateX(var(--marker-x, 0px));
-    pointer-events: none;
-  }
   .projects a { padding-inline: clamp(8px, 1vw, 18px); }
   .projects a.selected { box-shadow: inset 2px 0 var(--blue); }
   .projects a:not(.selected) p, .projects a:not(.selected)::before { color: var(--text-muted); }
@@ -1073,7 +1060,6 @@ h2 { font-weight: 650; }
 }
 .stack svg { width: 18px; height: 18px; color: var(--blue); }
 @media (prefers-reduced-motion: no-preference) {
-  #menu::after { transition: transform .24s var(--ease), width .24s var(--ease); }
   .projects h2 { transition: translate .2s var(--ease); }
   .skill-icons svg { transition: transform .2s var(--ease); }
   .skill-icons button:is(:hover,:focus-visible) svg { transform: translateY(-2px) scale(1.08); }

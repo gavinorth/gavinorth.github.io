@@ -199,18 +199,3 @@ if (detail && detail.showModal) {
   }
 }
 
-
-// Keep the marker on the current page when the pointer leaves the menu.
-const nav = document.querySelector("#menu");
-const currentLink = nav.querySelector("[aria-current]");
-function positionMarker() {
-  const target = nav.querySelector("a:focus-visible") || nav.querySelector("a:hover") || currentLink;
-  if (!target || compact.matches) return;
-  nav.style.setProperty("--marker-x", target.offsetLeft + "px");
-  nav.style.setProperty("--marker-width", target.offsetWidth + "px");
-}
-for (const event of ["pointerover", "pointerleave", "focusin", "focusout"]) {
-  nav.addEventListener(event, () => requestAnimationFrame(positionMarker));
-}
-new ResizeObserver(positionMarker).observe(nav);
-positionMarker();
