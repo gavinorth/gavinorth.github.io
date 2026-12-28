@@ -38,28 +38,37 @@ const filters = document.querySelector(".filters");
 if (filters) {
   const cards = [...document.querySelectorAll("[data-category]")];
   const preview = document.querySelector(".preview");
+  const thumbnails = new Map();
   let activeCard;
+  function preparePreviews() {
+    if (compact.matches || thumbnails.size) return;
+    for (const card of cards) {
+      const cover = card.querySelector("img");
+      const image = new Image();
+      image.alt = "";
+      image.fetchPriority = card === activeCard ? "high" : "auto";
+      image.onerror = () => {
+        image.onerror = null;
+        if (cover.dataset.preview) image.src = cover.src;
+      };
+      image.src = cover.dataset.preview || cover.src;
+      thumbnails.set(card, image);
+      image.decode?.().catch(() => {}); // onerror handles failed previews.
+    }
+    preview.replaceChildren(thumbnails.get(activeCard));
+  }
   function select(card) {
     if (card === activeCard) return;
     activeCard = card;
-    const image = card.querySelector("img");
-    const next = image.cloneNode();
-    if (!compact.matches) next.loading = "eager";
-    if (compact.matches || !preview.firstChild || !next.decode) {
-      preview.replaceChildren(next);
-    } else {
-      next.decode().then(() => {
-        if (activeCard === card) preview.replaceChildren(next);
-      }).catch(() => {
-        if (activeCard === card) preview.replaceChildren();
-      });
-    }
+    if (thumbnails.has(card)) preview.replaceChildren(thumbnails.get(card));
     cards.forEach((item) => item.classList.toggle("selected", item === card));
   }
   for (const card of cards) {
     card.onmouseenter = card.onfocus = () => select(card);
   }
   select(cards[0]);
+  preparePreviews();
+  compact.addEventListener("change", preparePreviews);
   filters.hidden = false;
   filters.onclick = (event) => {
     const selected = event.target.closest("button");

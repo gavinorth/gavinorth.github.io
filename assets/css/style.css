@@ -830,7 +830,7 @@ button:disabled { cursor: wait; opacity: .65; }
   @keyframes zoom {
     from { opacity: .25; transform: scale(.95); }
   }
-  .preview img, #copy[data-state] svg { animation: zoom .36s var(--ease); }
+  #copy[data-state] svg { animation: zoom .36s var(--ease); }
   @media (max-width: 760px) {
     .ready nav {
       opacity: 0;
