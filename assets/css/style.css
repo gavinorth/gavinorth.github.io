@@ -922,7 +922,46 @@ button:disabled { cursor: wait; opacity: .65; }
   font-size: 12px;
   font-weight: bold;
 }
-#tentang .tags { margin: 12px 0 0; font-size: 12px; }
+.skill-icons {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 12px;
+}
+.skill-icons button {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  color: var(--blue);
+  background: var(--blue-tint);
+  border: 1px solid color-mix(in srgb, var(--blue) 25%, transparent);
+}
+.skill-icons svg {
+  width: 25px;
+  height: 25px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.7;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.skill-icons button:is(:hover, :focus) { border-color: currentColor; }
+.skill-icons button:is(:hover, :focus-visible, :active)::after {
+  content: attr(aria-label);
+  position: absolute;
+  z-index: 2;
+  bottom: calc(100% + 7px);
+  left: 50%;
+  transform: translateX(-50%);
+  padding: 5px 8px;
+  background: var(--blue);
+  color: var(--paper);
+  font: 12px var(--mono);
+  text-transform: uppercase;
+  pointer-events: none;
+}
 #tentang .actions { margin-top: 26px; flex-wrap: wrap; }
 .atlas {
   background: radial-gradient(var(--dots) .75px, transparent 1px) center / 18px 18px;
